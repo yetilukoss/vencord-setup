@@ -138,7 +138,9 @@ no license claim here grants rights beyond what the upstream author grants.
 - rights: the clean action uninjects Vencord and keeps setup data. deleting the
   chosen source folder removes the local clone and builds. settings, quickCss,
   themes, backups, IndexedDB and `app.asar` backups live outside that folder and
-  are not removed by this tool. no account, no registration, no retention by us
+  are kept by the clean action. the separate full-removal action requires two
+  confirmations and deletes the clone, Vencord app data, setup backups and
+  Discord IndexedDB. no account, no registration, no retention by us
 
 ---
 

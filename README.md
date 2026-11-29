@@ -85,7 +85,8 @@ powershell -STA -ExecutionPolicy RemoteSigned -File .\tools\vencord-setup\Vencor
 ```
 
 add `-Branch auto|stable|ptb|canary`, `-Target "C:\path\Vencord"`, `-Yes`, or
-`-NoSound` as needed. uninstall uninjects only; the source folder stays.
+`-NoSound` as needed. uninstall uninjects only; the source folder stays. the
+GUI's full-removal button is the separate destructive path.
 
 </details>
 
@@ -96,7 +97,8 @@ add `-Branch auto|stable|ptb|canary`, `-Target "C:\path\Vencord"`, `-Yes`, or
 - five toggleable plugin cards with live selection count
 - `Keep plugins (Recommended)` restores the default selection
 - install, repair, update, re-inject, clean Vencord junk
-- dry-run mode and sound toggle
+- read-only Vencord version match and Discord detection retry
+- separate confirmed full removal of all Vencord-related data
 - log export and clear-log button
 - backup of `app.asar` before patching
 - targeted animation CSS and lightweight plugin defaults
@@ -228,10 +230,13 @@ the GUI terms mirror it. read it before you run the installer.
 | inject | official `VencordInstallerCli.exe` release check, trusted exit codes |
 | update | clone missing selected plugins, pull selected repos, rebuild, inject |
 | clean | uninject only; source folder, settings and plugins preserved |
-| safety | backup before overwrite, `app.asar` backup, dry-run, guarded handlers, log export |
+| full remove | confirmed destructive path: uninject, delete clone, `%APPDATA%\Vencord`, setup backups, Discord IndexedDB |
+| safety | backup before overwrite, `app.asar` backup, guarded handlers, log export |
 
 update log: v2.2 replaces the split launcher forms with one encoded command,
-makes cleanup preservation-only, and corrects terms, licenses and credits.
+makes cleanup preservation-only, and corrects terms, licenses and credits. the
+current GUI revision renders terms formatting, simplifies welcome, adds version
+match and detection retry, and adds the confirmed full-removal path.
 v2.1 fixed the pnpm working directory, so build runs inside the cloned Vencord
 folder. v2.0 hardened inject, responsive progress, selection-aware updates,
 accurate terms and a self-contained one-line launcher. v1.9 fixed plugin-name

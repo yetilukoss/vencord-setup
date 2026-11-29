@@ -38,6 +38,7 @@ function Get-WpfBrush([string]$hex) {
 $script:SettingsDir  = Join-Path $env:APPDATA 'VencordSetup'
 $script:SettingsFile = Join-Path $script:SettingsDir 'settings.json'
 $script:LogFile     = Join-Path $env:TEMP 'VencordSetup.log'
+$script:SkipSettingsSave = $false
 
 function Load-Settings {
     if (Test-Path $script:SettingsFile) {
@@ -49,6 +50,7 @@ function Load-Settings {
     return $null
 }
 function Save-Settings {
+    if ($script:SkipSettingsSave) { return }
     if (-not (Test-Path $script:SettingsDir)) { New-Item -ItemType Directory -Path $script:SettingsDir -Force | Out-Null }
     $obj = [ordered]@{
         Path            = $txtPath.Text
@@ -57,9 +59,7 @@ function Save-Settings {
         PluginCloner    = [bool]$chkCloner.IsChecked
         PluginDiscordTabs = [bool]$chkDiscordTabs.IsChecked
         PluginBigFileUpload = [bool]$chkBigFileUpload.IsChecked
-        SoundEnabled    = [bool]$chkSound.IsChecked
         Branch          = Get-Branch
-        DryRun          = [bool]$chkDryRun.IsChecked
     }
     $obj | ConvertTo-Json | Set-Content -Path $script:SettingsFile -Encoding UTF8
 }
@@ -424,48 +424,11 @@ function Play-Sound([string]$Name) {
             </Border>
             <Border Background="#252736" CornerRadius="10" Padding="16" Margin="0,0,0,14">
               <StackPanel>
-                <TextBlock Text="UPDATE LOG" FontWeight="Bold" Foreground="#a6e3a1" Margin="0,0,0,8"/>
-                <TextBlock TextWrapping="Wrap" Foreground="#a6adc8" Margin="0,0,0,10"
-                  Text="each version has a full note in the UPDATES folder of the repo"/>
-                <TextBlock Text="v2.2 - 2026-11-25" FontWeight="SemiBold" Foreground="#89b4fa" Margin="0,0,0,2"/>
-                <TextBlock TextWrapping="Wrap" Foreground="#a6adc8" Margin="0,0,0,8"
-                  Text="one hash-gated command for every shell; cleanup keeps setup data; terms and credits corrected; full-window blur"/>
-                <TextBlock Text="v2.1 - 2026-11-24" FontWeight="SemiBold" Foreground="#89b4fa" Margin="0,0,0,2"/>
-                <TextBlock TextWrapping="Wrap" Foreground="#a6adc8" Margin="0,0,0,8"
-                  Text="fixed the pnpm working directory so build runs in the cloned folder; stops early if the clone layout is wrong"/>
-                <TextBlock Text="v2.0 - 2026-11-22" FontWeight="SemiBold" Foreground="#89b4fa" Margin="0,0,0,2"/>
-                <TextBlock TextWrapping="Wrap" Foreground="#a6adc8" Margin="0,0,0,8"
-                  Text="hardened inject with trusted CLI exit codes, responsive progress, selection-aware updates, accurate terms, and a self-contained one-line installer"/>
-                <TextBlock Text="v1.9 - 2026-11-22" FontWeight="SemiBold" Foreground="#89b4fa" Margin="0,0,0,2"/>
-                <TextBlock TextWrapping="Wrap" Foreground="#a6adc8" Margin="0,0,0,8"
-                  Text="fixed false not-found-in-bundle warnings for plugins with declared names that differ from folder names"/>
-                <TextBlock Text="v1.8 - 2026-11-22" FontWeight="SemiBold" Foreground="#89b4fa" Margin="0,0,0,2"/>
-                <TextBlock TextWrapping="Wrap" Foreground="#a6adc8" Margin="0,0,0,8"
-                  Text="removed the OK popup after install and update; status and log still report completion"/>
-                <TextBlock Text="v1.7 - 2026-11-22" FontWeight="SemiBold" Foreground="#89b4fa" Margin="0,0,0,2"/>
-                <TextBlock TextWrapping="Wrap" Foreground="#a6adc8" Margin="0,0,0,8"
-                  Text="enlarged the Clear log button so its label is fully visible"/>
-                <TextBlock Text="v1.6 - 2026-11-22" FontWeight="SemiBold" Foreground="#89b4fa" Margin="0,0,0,2"/>
-                <TextBlock TextWrapping="Wrap" Foreground="#a6adc8" Margin="0,0,0,8"
-                  Text="added a Clear log button to the install log panel"/>
-                <TextBlock Text="v1.5 - 2026-11-22" FontWeight="SemiBold" Foreground="#89b4fa" Margin="0,0,0,2"/>
-                <TextBlock TextWrapping="Wrap" Foreground="#a6adc8" Margin="0,0,0,8"
-                  Text="fixed false pnpm-missing message and real pnpm install in prerequisite helper"/>
-                <TextBlock Text="v1.4 - 2026-11-22" FontWeight="SemiBold" Foreground="#89b4fa" Margin="0,0,0,2"/>
-                <TextBlock TextWrapping="Wrap" Foreground="#a6adc8" Margin="0,0,0,8"
-                  Text="fixed plugin build on current Vencord, self-healing compat patch, step logs"/>
-                <TextBlock Text="v1.3 - 2026-11-22" FontWeight="SemiBold" Foreground="#89b4fa" Margin="0,0,0,2"/>
-                <TextBlock TextWrapping="Wrap" Foreground="#a6adc8" Margin="0,0,0,8"
-                  Text="added DiscordTabs as a fifth plugin, with token-use disclosure"/>
-                <TextBlock Text="v1.2 - 2026-11-22" FontWeight="SemiBold" Foreground="#89b4fa" Margin="0,0,0,2"/>
-                <TextBlock TextWrapping="Wrap" Foreground="#a6adc8" Margin="0,0,0,8"
-                  Text="setup-only terms, accurate upstream credits and licenses, this update log"/>
-                <TextBlock Text="v1.1 - 2026-11-22" FontWeight="SemiBold" Foreground="#89b4fa" Margin="0,0,0,2"/>
-                <TextBlock TextWrapping="Wrap" Foreground="#a6adc8" Margin="0,0,0,8"
-                  Text="standalone terms and policies; prompt dump files removed, terms and decision dialogs kept"/>
-                <TextBlock Text="v1.0 - 2026-11-22" FontWeight="SemiBold" Foreground="#89b4fa" Margin="0,0,0,2"/>
+                <TextBlock Text="GETTING STARTED" FontWeight="Bold" Foreground="#a6e3a1" Margin="0,0,0,8"/>
+                <TextBlock TextWrapping="Wrap" Foreground="#cdd6f4" Margin="0,0,0,8"
+                  Text="v2.2 is ready. check the prereqs, choose the install location, keep the plugins you want, then start from the install tab."/>
                 <TextBlock TextWrapping="Wrap" Foreground="#a6adc8"
-                  Text="wpf installer, four plugin cards, repair, update, re-inject, uninstall, log export"/>
+                  Text="clean removes only the injection. full removal is a separate confirmed action that deletes all vencord-related data."/>
               </StackPanel>
             </Border>
             <TextBlock Text="You accepted the full terms in the startup dialog." Foreground="#a6adc8" FontStyle="Italic" HorizontalAlignment="Center"/>
@@ -494,8 +457,11 @@ function Play-Sound([string]$Name) {
           <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
             <Button x:Name="BtnRecheck" Content="Re-check" Width="110" Height="32" Background="#89b4fa" Foreground="#1e1e2e" FontWeight="Bold" Margin="0,0,8,0"/>
             <Button x:Name="BtnWinget" Content="Install missing (winget)" Width="190" Height="32" Background="#fab387" Foreground="#1e1e2e" FontWeight="Bold" Margin="0,0,8,0"/>
+            <Button x:Name="BtnMatchVersion" Content="Match Vencord version" Width="170" Height="32" Background="#cba6f7" Foreground="#1e1e2e" FontWeight="Bold" Margin="0,0,8,0"
+                    ToolTip="Compare clone, injected build and latest release. No changes are made."/>
             <TextBlock VerticalAlignment="Center" Foreground="#a6adc8" FontSize="11" Text="Node: nodejs.org  |  Git: git-scm.com  |  pnpm: npm install -g pnpm"/>
           </StackPanel>
+          <TextBlock x:Name="LblVersionStatus" TextWrapping="Wrap" Foreground="#a6adc8" FontSize="12" Margin="0,0,0,8" Text=""/>
           <TextBlock TextWrapping="Wrap" Foreground="#a6adc8" FontSize="11" Text="Download links: https://nodejs.org/en  |  https://git-scm.com  |  then run: npm install -g pnpm"/>
         </StackPanel>
       </TabItem>
@@ -510,6 +476,7 @@ function Play-Sound([string]$Name) {
         </TabItem.Header>
         <Grid Margin="24">
           <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -539,8 +506,12 @@ function Play-Sound([string]$Name) {
               </StackPanel>
             </Border>
             <TextBlock Text="  (auto = installer detects)" Foreground="#a6adc8" FontSize="11" VerticalAlignment="Center" Margin="8,0,0,0"/>
+            <Button x:Name="BtnRetryDetect" Content="Retry detection" Width="130" Height="28" Margin="10,0,0,0"
+                    Background="#313244" BorderBrush="#cba6f7" BorderThickness="1" Foreground="#cba6f7" FontWeight="Bold" FontSize="12"
+                    ToolTip="Discard the manual branch, return to auto, and detect again."/>
           </StackPanel>
-          <TextBlock x:Name="LblUpdateStatus" Grid.Row="5" Foreground="#a6adc8" Text="" VerticalAlignment="Top" Margin="0,6,0,0" TextWrapping="Wrap"/>
+          <TextBlock x:Name="LblDetectStatus" Grid.Row="5" Foreground="#a6adc8" Text="" VerticalAlignment="Top" Margin="0,6,0,0" TextWrapping="Wrap"/>
+          <TextBlock x:Name="LblUpdateStatus" Grid.Row="6" Foreground="#a6adc8" Text="" VerticalAlignment="Top" Margin="0,6,0,0" TextWrapping="Wrap"/>
         </Grid>
       </TabItem>
 
@@ -670,19 +641,12 @@ function Play-Sound([string]$Name) {
                 <StackPanel Grid.Column="1" Margin="14,0,14,0" VerticalAlignment="Center">
                   <TextBlock Text="bigFileUpload" Foreground="#cdd6f4" FontWeight="Bold" FontSize="14"/>
                   <TextBlock Text="Uploads over-limit files through external hosts and pastes the link." Foreground="#a6adc8" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,3"/>
-                  <TextBlock Text="ScattrdBlade / bigFileUpload" Foreground="#a6adc8" FontSize="11" FontFamily="Consolas"/>
+                  <TextBlock Text="ScattrdBlade / creations / keircn / bigFileUpload" Foreground="#a6adc8" FontSize="11" FontFamily="Consolas" TextWrapping="Wrap"/>
                 </StackPanel>
                 <CheckBox x:Name="ChkBigFileUpload" Grid.Column="2" IsChecked="True" Style="{StaticResource ToggleSwitch}" VerticalAlignment="Center" ToolTip="Enable bigFileUpload"/>
               </Grid>
             </Border>
 
-            <Border Background="#252736" BorderBrush="#45475a" BorderThickness="1" CornerRadius="12" Padding="14">
-              <StackPanel>
-                <TextBlock Text="Options" Foreground="#89b4fa" FontWeight="Bold" FontSize="13" Margin="0,0,0,8"/>
-                <CheckBox x:Name="ChkSound" Content="Enable sound feedback" IsChecked="True" Foreground="#cdd6f4" FontSize="13"/>
-                <CheckBox x:Name="ChkDryRun" Content="Dry-run (simulate, no changes)" IsChecked="False" Foreground="#cdd6f4" FontSize="13" Margin="0,6,0,0"/>
-              </StackPanel>
-            </Border>
           </StackPanel>
         </ScrollViewer>
       </TabItem>
@@ -747,7 +711,12 @@ function Play-Sound([string]$Name) {
                    Background="#11111b" Foreground="#cdd6f4" BorderBrush="#313244" FontFamily="Consolas" FontSize="11"
                    Padding="8"/>
           <Grid Grid.Row="6" Margin="0,6,0,0">
-            <Button x:Name="BtnUninstall" Width="260" Height="30" HorizontalAlignment="Left"
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="BtnUninstall" Grid.Column="0" Width="340" Height="30" FontSize="11"
                     Background="#f38ba8" BorderBrush="#f38ba8" BorderThickness="1" Foreground="#1e1e2e" FontWeight="Bold"
                     ToolTip="Remove Vencord injection. keep all setup files and plugins.">
               <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
@@ -755,7 +724,15 @@ function Play-Sound([string]$Name) {
                 <TextBlock Text="Clean Vencord junk (Recommended)" VerticalAlignment="Center"/>
               </StackPanel>
             </Button>
-            <Button x:Name="BtnExportLog" Width="135" Height="30" HorizontalAlignment="Right"
+            <Button x:Name="BtnFullRemove" Grid.Column="1" Width="310" Height="30" FontSize="12" Margin="8,0,0,0"
+                    Background="#1e1e2e" BorderBrush="#f38ba8" BorderThickness="1" Foreground="#f38ba8" FontWeight="Bold"
+                    ToolTip="Destructive: uninject and delete all Vencord-related data. Requires two confirmations.">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Path Data="M12 3L2 20h20L12 3z M12 9v5 M12 17.5v.5" Width="15" Height="15" Stretch="Uniform" Stroke="#f38ba8" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent" Margin="0,0,7,0"/>
+                <TextBlock Text="Fully remove Vencord in my system" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+            <Button x:Name="BtnExportLog" Grid.Column="2" Width="135" Height="30" HorizontalAlignment="Right"
                     Background="#6c7086" Foreground="#cdd6f4" FontWeight="Bold">
               <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Path Data="M5 3h11l3 3v15H5z M8 3v6h8V3 M8 14h8v6H8z" Width="15" Height="15" Stretch="Uniform" Stroke="#cdd6f4" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent" Margin="0,0,7,0"/>
@@ -766,6 +743,20 @@ function Play-Sound([string]$Name) {
         </Grid>
       </TabItem>
     </TabControl>
+
+    <!-- Small settings control below the header -->
+    <Button x:Name="BtnSettings" Grid.Row="1" Width="32" Height="28" HorizontalAlignment="Right" VerticalAlignment="Top"
+            Margin="0,2,18,0" Panel.ZIndex="5" Background="#181825" BorderBrush="#45475a" BorderThickness="1"
+            ToolTip="Settings">
+      <Path Data="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M12 2v3 M12 19v3 M2 12h3 M19 12h3 M4.9 4.9l2.1 2.1 M17 17l2.1 2.1 M19.1 4.9L17 7 M7 17l-2.1 2.1"
+            Width="17" Height="17" Stretch="Uniform" Stroke="#a6adc8" StrokeThickness="1.5" Fill="Transparent"/>
+      <Button.ContextMenu>
+        <ContextMenu Background="#181825" BorderBrush="#45475a" BorderThickness="1">
+          <MenuItem x:Name="MiRecommendedPlugins" Header="Use recommended plugin selection" Foreground="#cdd6f4"/>
+          <MenuItem x:Name="MiResetBranch" Header="Reset branch to auto" Foreground="#cdd6f4"/>
+        </ContextMenu>
+      </Button.ContextMenu>
+    </Button>
 
     <!-- Footer -->
     <Border x:Name="FooterBar" Grid.Row="2" Background="#181825" Padding="18,0">
@@ -826,8 +817,6 @@ $chkFakeDeafen = $window.FindName('ChkFakeDeafen')
 $chkCloner     = $window.FindName('ChkCloner')
 $chkDiscordTabs   = $window.FindName('ChkDiscordTabs')
 $chkBigFileUpload = $window.FindName('ChkBigFileUpload')
-$chkSound      = $window.FindName('ChkSound')
-$chkDryRun     = $window.FindName('ChkDryRun')
 $lblPluginCount= $window.FindName('LblPluginCount')
 $btnSelectAll  = $window.FindName('BtnSelectAll')
 $btnClearAll   = $window.FindName('BtnClearAll')
@@ -853,6 +842,14 @@ $lblGit        = $window.FindName('LblGit')
 $lblPnpm       = $window.FindName('LblPnpm')
 $btnRecheck    = $window.FindName('BtnRecheck')
 $btnWinget     = $window.FindName('BtnWinget')
+$btnMatchVersion = $window.FindName('BtnMatchVersion')
+$lblVersionStatus = $window.FindName('LblVersionStatus')
+$btnRetryDetect = $window.FindName('BtnRetryDetect')
+$lblDetectStatus = $window.FindName('LblDetectStatus')
+$btnFullRemove = $window.FindName('BtnFullRemove')
+$btnSettings   = $window.FindName('BtnSettings')
+$miRecommendedPlugins = $window.FindName('MiRecommendedPlugins')
+$miResetBranch = $window.FindName('MiResetBranch')
 
 # ----------------------------------------------------------------------------
 # Terms text
@@ -996,7 +993,9 @@ no license claim here grants rights beyond what the upstream author grants.
 - rights: the clean action uninjects Vencord and keeps setup data. deleting the
   chosen source folder removes the local clone and builds. settings, quickCss,
   themes, backups, IndexedDB and `app.asar` backups live outside that folder and
-  are not removed by this tool. no account, no registration, no retention by us
+  are kept by the clean action. the separate full-removal action requires two
+  confirmations and deletes the clone, Vencord app data, setup backups and
+  Discord IndexedDB. no account, no registration, no retention by us
 
 ---
 
@@ -1180,7 +1179,150 @@ credits: Vendicated (Vencord), BlockTol (four plugins), ScattrdBlade, creations
 and keircn (bigFileUpload), Iconoir / Luca Burgio, bencho.dev names, Microsoft.
 full license status is in section 22. Discord is a trademark of Discord Inc.
 '@
-$termsText.Text = $termsFull
+
+function Copy-TermsStyle {
+    param([hashtable]$Style)
+    $copy = @{}
+    foreach ($key in $Style.Keys) { $copy[$key] = $Style[$key] }
+    return $copy
+}
+
+function Add-TermsRun {
+    param([string]$Text, [hashtable]$Style = @{})
+    if ([string]::IsNullOrEmpty($Text)) { return }
+    $run = New-Object System.Windows.Documents.Run
+    $run.Text = $Text
+    if ($Style.ContainsKey('Color')) { $run.Foreground = Get-WpfBrush $Style.Color }
+    if ($Style.ContainsKey('Size')) { $run.FontSize = [double]$Style.Size }
+    if ($Style.ContainsKey('Bold') -and $Style.Bold) { $run.FontWeight = [System.Windows.FontWeights]::Bold }
+    if ($Style.ContainsKey('Italic') -and $Style.Italic) { $run.FontStyle = [System.Windows.FontStyles]::Italic }
+    if ($Style.ContainsKey('Mono') -and $Style.Mono) { $run.FontFamily = New-Object System.Windows.Media.FontFamily 'Consolas' }
+    if ($Style.ContainsKey('Code') -and $Style.Code) {
+        $run.Background = Get-WpfBrush '#313244'
+        $run.Foreground = Get-WpfBrush '#a6e3a1'
+    }
+    [void]$termsText.Inlines.Add($run)
+}
+
+function Add-TermsBreak {
+    [void]$termsText.Inlines.Add((New-Object System.Windows.Documents.LineBreak))
+}
+
+function Add-TermsHyperlink {
+    param([string]$Label, [string]$Url, [hashtable]$Style = @{})
+    $uri = $null
+    if (-not [Uri]::TryCreate($Url, [UriKind]::Absolute, [ref]$uri)) { Add-TermsRun $Label $Style; return }
+    if ($uri.Scheme -notin @('http', 'https')) { Add-TermsRun $Label $Style; return }
+    $link = New-Object System.Windows.Documents.Hyperlink
+    $link.NavigateUri = $uri
+    $link.ToolTip = $uri.AbsoluteUri
+    $child = New-Object System.Windows.Documents.Run
+    $child.Text = $Label
+    $child.Foreground = Get-WpfBrush '#89b4fa'
+    if ($Style.ContainsKey('Bold') -and $Style.Bold) { $child.FontWeight = [System.Windows.FontWeights]::Bold }
+    if ($Style.ContainsKey('Italic') -and $Style.Italic) { $child.FontStyle = [System.Windows.FontStyles]::Italic }
+    [void]$link.Inlines.Add($child)
+    $link.Add_RequestNavigate({
+        param($sender, $e)
+        $e.Handled = $true
+        try { [System.Diagnostics.Process]::Start($e.NavigateUri.AbsoluteUri) | Out-Null } catch { }
+    })
+    [void]$termsText.Inlines.Add($link)
+}
+
+function Add-TermsInlineMarkup {
+    param([string]$Text, [hashtable]$Style = @{})
+    $pattern = '(?<code>`[^`]+`)|(?<link>\[(?<label>[^\]]+)\]\((?<url>[^)]+)\))|(?<bold>\*\*(?<boldText>[^*]+)\*\*)|(?<emStar>\*(?<emStarText>[^*]+)\*)|(?<emUnder>_(?<emUnderText>[^_]+)_)'
+    $pos = 0
+    foreach ($match in [regex]::Matches($Text, $pattern)) {
+        if ($match.Index -gt $pos) { Add-TermsRun $Text.Substring($pos, $match.Index - $pos) $Style }
+        if ($match.Groups['code'].Success) {
+            $codeStyle = Copy-TermsStyle $Style
+            $codeStyle['Mono'] = $true
+            $codeStyle['Code'] = $true
+            $code = $match.Groups['code'].Value
+            Add-TermsRun $code.Substring(1, $code.Length - 2) $codeStyle
+        } elseif ($match.Groups['link'].Success) {
+            Add-TermsHyperlink $match.Groups['label'].Value $match.Groups['url'].Value $Style
+        } elseif ($match.Groups['bold'].Success) {
+            $childStyle = Copy-TermsStyle $Style
+            $childStyle['Bold'] = $true
+            Add-TermsInlineMarkup $match.Groups['boldText'].Value $childStyle
+        } elseif ($match.Groups['emStar'].Success -or $match.Groups['emUnder'].Success) {
+            $childStyle = Copy-TermsStyle $Style
+            $childStyle['Italic'] = $true
+            $label = if ($match.Groups['emStar'].Success) { 'emStarText' } else { 'emUnderText' }
+            Add-TermsInlineMarkup $match.Groups[$label].Value $childStyle
+        }
+        $pos = $match.Index + $match.Length
+    }
+    if ($pos -lt $Text.Length) { Add-TermsRun $Text.Substring($pos) $Style }
+}
+
+function Set-TermsDocument {
+    param([string]$Markdown)
+    $termsText.Inlines.Clear()
+    $normalized = [regex]::Replace($Markdown, '\*\*(?<t>[^*\r\n]+)\r?\n(?<u>[^*\r\n]+)\*\*', '**${t} ${u}**')
+    $lines = $normalized -split "`r?`n"
+    $tableHeader = $true
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+        $line = $lines[$i]
+        if ($line -match '^\s*(#{1,6})\s+(.*)$') {
+            $size = if ($Matches[1].Length -eq 1) { 16 } else { 14 }
+            Add-TermsRun $Matches[2] @{ Bold = $true; Size = $size; Color = '#89b4fa' }
+            $tableHeader = $true
+        } elseif ($line -match '^\s*---\s*$') {
+            Add-TermsRun '----------------------------------------' @{ Color = '#45475a' }
+            $tableHeader = $true
+        } elseif ($line -match '^\s*[-*+]\s+(.*)$') {
+            Add-TermsRun '•  ' @{ Color = '#89b4fa' }
+            Add-TermsInlineMarkup $Matches[1]
+            $tableHeader = $true
+        } elseif ($line -match '^\s*(\d+\.)\s+(.*)$') {
+            Add-TermsRun $Matches[1] @{ Color = '#89b4fa' }
+            Add-TermsInlineMarkup $Matches[2]
+            $tableHeader = $true
+        } elseif ($line -match '^\s*\|.*\|\s*$') {
+            $cells = @($line.Trim().Trim('|').Split('|') | ForEach-Object { $_.Trim() })
+            $separator = @($cells | Where-Object { $_ -notmatch '^:?-{3,}:?$' }).Count -eq 0
+            if (-not $separator) {
+                for ($c = 0; $c -lt $cells.Count; $c++) {
+                    if ($c -gt 0) { Add-TermsRun '  ' @{ Mono = $true } }
+                    $cellStyle = @{}
+                    if ($tableHeader) { $cellStyle['Bold'] = $true }
+                    Add-TermsInlineMarkup $cells[$c] $cellStyle
+                }
+                $tableHeader = $false
+            }
+        } else {
+            Add-TermsInlineMarkup $line
+            $tableHeader = $true
+        }
+        if ($i -lt $lines.Count - 1) { Add-TermsBreak }
+    }
+}
+
+function Set-TermsPlainFallback {
+    param([string]$Markdown)
+    $plain = [regex]::Replace($Markdown, '\[(?<label>[^\]]+)\]\([^)]+\)', '${label}')
+    $plain = [regex]::Replace($plain, '(?m)^\s*#{1,6}\s+', '')
+    $plain = [regex]::Replace($plain, '(?m)^\s*---+\s*$', '')
+    $plain = $plain.Replace('**', '').Replace('`', '')
+    $lines = $plain -split "`r?`n"
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+        if ($lines[$i] -match '^\s*\|.*\|\s*$') {
+            $cells = @($lines[$i].Trim().Trim('|').Split('|') | ForEach-Object { $_.Trim() })
+            if (@($cells | Where-Object { $_ -notmatch '^:?-{3,}:?$' }).Count -eq 0) {
+                $lines[$i] = ''
+            } else {
+                $lines[$i] = $cells -join '  '
+            }
+        }
+    }
+    $termsText.Text = ($lines -join "`n")
+}
+
+try { Set-TermsDocument $termsFull } catch { Set-TermsPlainFallback $termsFull }
 
 # ----------------------------------------------------------------------------
 # Helpers
@@ -1251,6 +1393,19 @@ function Test-SafeTarget([string]$path) {
             $cursor = $parent
         }
         return $true
+    } catch { return $false }
+}
+
+function Test-FullRemoveTarget([string]$path) {
+    if (-not (Test-SafeTarget $path)) { return $false }
+    try {
+        $full = [System.IO.Path]::GetFullPath($path).TrimEnd('\')
+        if ($full -match '^[A-Za-z]:\\?$') { return $false }
+        $pkg = Join-Path $full 'package.json'
+        if (-not (Test-Path -LiteralPath $pkg)) { return $false }
+        $name = (Get-Content -LiteralPath $pkg -Raw | ConvertFrom-Json).name
+        if ([string]::IsNullOrWhiteSpace($name)) { return $false }
+        return ($name -match 'vencord')
     } catch { return $false }
 }
 
@@ -1367,7 +1522,8 @@ function Invoke-VencordCli {
     param(
         [Parameter(Mandatory = $true)][string]$Target,
         [string]$Branch = 'auto',
-        [switch]$Uninstall
+        [switch]$Uninstall,
+        [switch]$SkipAsarBackup
     )
     $cli = Join-Path $Target 'dist\Installer\VencordInstallerCli.exe'
     $oldData = $env:VENCORD_USER_DATA_DIR
@@ -1378,7 +1534,7 @@ function Invoke-VencordCli {
         Log "  checking installer CLI (official Vencord/Installer release)..."
         $rc = Invoke-UiNative -FilePath 'node' -Arguments 'scripts/runInstaller.mjs -- -version' -WorkingDirectory $Target
         if ($rc -ne 0 -or -not (Test-Path -LiteralPath $cli)) { throw "Could not obtain Vencord installer CLI." }
-        Backup-DiscordAsarForBranch $Branch
+        if (-not $SkipAsarBackup) { Backup-DiscordAsarForBranch $Branch }
         $modeArg = if ($Uninstall) { '-uninstall' } else { '-install' }
         $cliArgs = "-branch $Branch $modeArg"
         $rc = Invoke-UiNative -FilePath $cli -Arguments $cliArgs -WorkingDirectory $Target
@@ -1390,14 +1546,124 @@ function Invoke-VencordCli {
     }
 }
 
+function Get-DiscordIndexedDbPaths {
+    $bases = @($env:APPDATA, $env:LOCALAPPDATA)
+    $low = Join-Path $env:LOCALAPPDATA 'Low'
+    if (-not [string]::IsNullOrWhiteSpace($low) -and (Test-Path -LiteralPath $low)) { $bases += $low }
+    $found = @()
+    foreach ($base in $bases) {
+        if ([string]::IsNullOrWhiteSpace($base) -or -not (Test-Path -LiteralPath $base)) { continue }
+        foreach ($name in @('Discord', 'DiscordCanary', 'DiscordPTB')) {
+            $db = Join-Path (Join-Path $base $name) 'IndexedDB'
+            if (Test-Path -LiteralPath $db) { $found += $db }
+        }
+    }
+    return @($found | Sort-Object -Unique)
+}
+
+function Test-VencordInjectionPresent {
+    foreach ($branch in @('stable', 'ptb', 'canary', 'auto')) {
+        $resources = Get-DiscordResourceForBranch $branch
+        if (-not $resources) { continue }
+        $asar = Join-Path $resources 'app.asar'
+        if (-not (Test-Path -LiteralPath $asar)) { continue }
+        try {
+            $stub = [System.IO.File]::ReadAllText($asar)
+        } catch { continue }
+        if ($stub -match 'Vencord' -and $stub -match 'patcher\.js') { return $true }
+    }
+    return $false
+}
+
+function Invoke-VencordUninstallFallback {
+    foreach ($branch in @('stable', 'ptb', 'canary', 'auto')) {
+        $resources = Get-DiscordResourceForBranch $branch
+        if (-not $resources) { continue }
+        $asar = Join-Path $resources 'app.asar'
+        $original = Join-Path $resources '_app.asar'
+        if (-not (Test-Path -LiteralPath $asar) -or -not (Test-Path -LiteralPath $original)) { continue }
+        try {
+            $stub = [System.IO.File]::ReadAllText($asar)
+        } catch { continue }
+        if ($stub -notmatch 'Vencord' -and $stub -notmatch 'patcher\.js') { continue }
+        try {
+            Copy-Item -LiteralPath $original -Destination $asar -Force -ErrorAction Stop
+            Log "  restored Discord app.asar for $branch"
+        } catch {
+            Log "  WARN: could not restore app.asar for $branch`: $($_.Exception.Message)"
+        }
+    }
+}
+
+function Invoke-VencordUninstallVerified([string]$target, [bool]$validTarget) {
+    if ($validTarget) {
+        try {
+            Invoke-VencordCli -Target $target -Uninstall -SkipAsarBackup
+            Log '  Vencord CLI uninject completed.'
+        } catch {
+            Log "  WARN: CLI uninject failed: $($_.Exception.Message)"
+        }
+    }
+    if (Test-VencordInjectionPresent) { Invoke-VencordUninstallFallback }
+    if (Test-VencordInjectionPresent) {
+        throw 'Vencord injection is still present. Full removal stopped before deleting data. Close Discord and retry.'
+    }
+}
+
+function Remove-NestedReparsePoints([string]$root) {
+    try {
+        $points = @(Get-ChildItem -LiteralPath $root -Recurse -Force -ErrorAction SilentlyContinue |
+            Where-Object { $_.Attributes -band [System.IO.FileAttributes]::ReparsePoint })
+    } catch { return }
+    foreach ($item in ($points | Sort-Object { $_.FullName.Length } -Descending)) {
+        try {
+            if ($item.PSIsContainer) { ([System.IO.DirectoryInfo]$item).Delete($false) }
+            else { Remove-Item -LiteralPath $item.FullName -Force -ErrorAction Stop }
+            Log "  unlinked reparse point: $($item.FullName)"
+        } catch {
+            Log "  WARN: could not unlink reparse point $($item.FullName): $($_.Exception.Message)"
+        }
+    }
+}
+
+function Remove-FullRemovePath([string]$path, [string]$label) {
+    if ([string]::IsNullOrWhiteSpace($path)) { return -1 }
+    if (-not (Test-Path -LiteralPath $path)) { Log "  skipped (missing): $label"; return -1 }
+    try {
+        $item = Get-Item -LiteralPath $path -Force -ErrorAction Stop
+        if ($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) {
+            $item.Delete()
+            Log "  deleted link: $label -> $path"
+            return 1
+        }
+    } catch {
+        Log "  WARN: could not inspect $label`: $($_.Exception.Message)"
+        return 0
+    }
+    Remove-NestedReparsePoints $path
+    try {
+        Remove-Item -LiteralPath $path -Recurse -Force -ErrorAction Stop
+    } catch {
+        Log "  WARN: could not delete $label ($path): $($_.Exception.Message)"
+        return 0
+    }
+    if (Test-Path -LiteralPath $path) {
+        Log "  WARN: $label still present after delete: $path"
+        return 0
+    }
+    Log "  deleted: $label -> $path"
+    return 1
+}
+
 function Set-Busy([bool]$busy) {
     foreach ($c in $script:BusyControls) { if ($c) { $c.IsEnabled = -not $busy } }
 }
 $script:BusyControls = @(
-    $btnInstall, $btnRepair, $btnUninstall, $btnUpdate, $btnReinject,
-    $btnBrowse, $btnRecheck, $btnWinget, $btnExportLog, $btnClearLog,
+    $btnInstall, $btnRepair, $btnUninstall, $btnFullRemove, $btnUpdate, $btnReinject,
+    $btnBrowse, $btnRecheck, $btnWinget, $btnMatchVersion, $btnRetryDetect,
+    $btnExportLog, $btnClearLog, $btnSettings,
     $btnSelectAll, $btnClearAll, $chkQAC, $chkFakeDeafen, $chkCloner,
-    $chkDiscordTabs, $chkBigFileUpload, $chkSound, $chkDryRun,
+    $chkDiscordTabs, $chkBigFileUpload,
     $rbAuto, $rbStable, $rbPtb, $rbCanary
 )
 
@@ -1440,6 +1706,7 @@ $window.Add_ContentRendered({
     $window.Dispatcher.BeginInvoke([Action]{
         Update-AgreeState
         [System.Windows.Input.Keyboard]::Focus($btnDecline)
+        Invoke-DiscordDetection $false
         Check-Updates
     }, [Windows.Threading.DispatcherPriority]::Background) | Out-Null
 })
@@ -1468,7 +1735,7 @@ $btnNext.Add_Click({
 
 $blur = New-Object System.Windows.Media.Effects.BlurEffect
 $blur.Radius = 6
-$blurTargets = @($headerBar, $tabs, $footerBar)
+$blurTargets = @($headerBar, $tabs, $footerBar, $btnSettings)
 foreach ($c in $blurTargets) { if ($c) { $c.Effect = $blur } }
 
 # ----------------------------------------------------------------------------
@@ -1498,14 +1765,91 @@ function Update-Prereqs {
     if ($gitOk)  { $lblGit.Foreground  = (Get-WpfBrush '#a6e3a1') } else { $lblGit.Foreground  = (Get-WpfBrush '#f38ba8') }
     if ($pnpmOk) { $lblPnpm.Foreground= (Get-WpfBrush '#a6e3a1') } else { $lblPnpm.Foreground= (Get-WpfBrush '#f38ba8') }
 }
-$btnRecheck.Add_Click({ Play-Sound 'click'; Update-Prereqs; Log "Prerequisites re-checked." })
-$btnWinget.Add_Click({
-    Play-Sound 'click'
-    if ($chkDryRun.IsChecked) {
-        Log "DRY-RUN: would install missing prerequisites."
-        Play-Sound 'success'
+
+function Get-LocalVencordVersion([string]$target) {
+    $pkg = Join-Path $target 'package.json'
+    if (-not (Test-Path -LiteralPath $pkg)) { return $null }
+    try { return (Get-Content -LiteralPath $pkg -Raw | ConvertFrom-Json).version } catch { return $null }
+}
+
+function Get-InjectedVencordVersion([string]$target) {
+    $patcher = Join-Path $target 'dist\patcher.js'
+    if (-not (Test-Path -LiteralPath $patcher)) { return $null }
+    try {
+        $text = [System.IO.File]::ReadAllText($patcher)
+        $m = [regex]::Match($text, 'replaceAll\("\{\{VERSION\}\}","([^"]+)"\)')
+        if ($m.Success) { return $m.Groups[1].Value }
+        $m = [regex]::Match($text, '(?m)^// Vencord\s+(\d+\.\d+\.\d+)')
+        if ($m.Success) { return $m.Groups[1].Value }
+    } catch { }
+    return $null
+}
+
+function Get-UpstreamVencordVersion {
+    try {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+        $response = Invoke-WebRequest -UseBasicParsing -Uri 'https://api.github.com/repos/Vendicated/Vencord/releases/latest' -TimeoutSec 12
+        $data = $response.Content | ConvertFrom-Json
+        if ($data.tag_name) { return ($data.tag_name -replace '^v', '') }
+    } catch { }
+    return $null
+}
+
+function Invoke-MatchVersionCheck {
+    $target = $txtPath.Text.Trim()
+    if ([string]::IsNullOrWhiteSpace($target) -or -not (Test-Path -LiteralPath $target)) {
+        $lblVersionStatus.Text = "Choose a valid Vencord folder first."
+        $lblVersionStatus.Foreground = Get-WpfBrush '#f38ba8'
         return
     }
+    $lblVersionStatus.Text = "Checking versions..."
+    $lblVersionStatus.Foreground = Get-WpfBrush '#a6adc8'
+    $window.Dispatcher.Invoke([Action]{}, [Windows.Threading.DispatcherPriority]::Render) | Out-Null
+    $local = Get-LocalVencordVersion $target
+    $injected = Get-InjectedVencordVersion $target
+    $upstream = Get-UpstreamVencordVersion
+    $localText = if ($local) { $local } else { 'unknown' }
+    $injectedText = if ($injected) { $injected } else { 'unknown' }
+    $upstreamText = if ($upstream) { $upstream } else { 'unknown' }
+    $state = 'unknown'
+    $color = '#a6adc8'
+    if ($local -and $injected) {
+        if ($local -ceq $injected) { $state = 'clone and injected build match'; $color = '#a6e3a1' }
+        else { $state = 'clone and injected build differ'; $color = '#f9e2af' }
+    }
+    if ($local -and $upstream) {
+        if ($local -ceq $upstream) { $state += '; clone is latest' }
+        else { $state += '; clone is not latest'; if ($color -eq '#a6e3a1') { $color = '#f9e2af' } }
+    }
+    $lblVersionStatus.Text = "clone: $localText  |  injected: $injectedText  |  latest: $upstreamText  |  $state"
+    $lblVersionStatus.Foreground = Get-WpfBrush $color
+    Log "Version check: clone=$localText injected=$injectedText latest=$upstreamText ($state). no changes made."
+}
+
+function Invoke-DiscordDetection([bool]$resetBranch) {
+    if ($resetBranch -and $rbAuto) { $rbAuto.IsChecked = $true }
+    $branch = Get-Branch
+    $resources = Get-DiscordResourceForBranch $branch
+    if ($resources) {
+        $lblDetectStatus.Text = "Discord detected ($branch): $resources"
+        $lblDetectStatus.Foreground = Get-WpfBrush '#a6e3a1'
+    } else {
+        $lblDetectStatus.Text = "Discord not detected for $branch. install Discord or choose a branch, then retry detection."
+        $lblDetectStatus.Foreground = Get-WpfBrush '#f9e2af'
+    }
+}
+
+$btnRecheck.Add_Click({ Play-Sound 'click'; Update-Prereqs; Log "Prerequisites re-checked." })
+$btnMatchVersion.Add_Click({ Play-Sound 'click'; Invoke-MatchVersionCheck })
+$btnRetryDetect.Add_Click({
+    Play-Sound 'click'
+    Invoke-DiscordDetection $true
+    Save-Settings
+    Check-Updates
+    Log "Detection retried. branch reset to auto."
+})
+$btnWinget.Add_Click({
+    Play-Sound 'click'
     Log "=== winget install missing prerequisites ==="
     $toInstall = @()
     if (-not (Test-PrereqCmd 'node')) { $toInstall += 'OpenJS.NodeJS.LTS' }
@@ -1670,21 +2014,18 @@ function Repair-PluginCompat([string]$up) {
 }
 
 function Invoke-InstallCore([string]$target, [array]$enabled, [bool]$isUpdate) {
-    $script:DryRun = [bool]$chkDryRun.IsChecked
     Set-Busy $true
 
     try {
-        if (-not $script:DryRun) {
-            foreach ($c in @('node','git','pnpm')) {
-                if (-not (Get-Command $c -ErrorAction SilentlyContinue)) {
-                    throw "Missing prerequisite: $c. Install it, then re-run."
-                }
+        foreach ($c in @('node','git','pnpm')) {
+            if (-not (Get-Command $c -ErrorAction SilentlyContinue)) {
+                throw "Missing prerequisite: $c. Install it, then re-run."
             }
-            $nodeRaw = (Invoke-NativeCapture { node --version }).Text.Trim().TrimStart('v')
-            $nodeMajor = 0
-            if (-not [int]::TryParse(($nodeRaw -split '\.')[0], [ref]$nodeMajor) -or $nodeMajor -lt 22) {
-                throw "Node.js >= 22 required. Found: $nodeRaw"
-            }
+        }
+        $nodeRaw = (Invoke-NativeCapture { node --version }).Text.Trim().TrimStart('v')
+        $nodeMajor = 0
+        if (-not [int]::TryParse(($nodeRaw -split '\.')[0], [ref]$nodeMajor) -or $nodeMajor -lt 22) {
+            throw "Node.js >= 22 required. Found: $nodeRaw"
         }
         $txtLog.Clear()
         $branch = Get-Branch
@@ -1692,25 +2033,6 @@ function Invoke-InstallCore([string]$target, [array]$enabled, [bool]$isUpdate) {
         Log "Target: $target"
         Log "Plugins: $($enabled.Name -join ', ')"
         Set-Progress 0
-
-        if ($script:DryRun) {
-            Log "DRY-RUN MODE: no changes will be made."
-            if ($isUpdate) {
-                Log "  would pull Vencord core and each userplugin repo"
-            } else {
-                Log "  would clone Vencord -> $target"
-                foreach ($pl in $enabled) { Log "  would clone $($pl.Repo) -> $(Join-Path (Join-Path $target 'src\userplugins') $pl.Name)" }
-                Log "  would create $(Join-Path $target 'src\userplugins')"
-            }
-            Log "  would repair plugin compatibility"
-            Log "  would run pnpm install and pnpm build"
-            Log "  would inject into Discord ($branch)"
-            Set-Progress 100
-            Set-Status "Dry run complete."
-            Log "=== DRY RUN COMPLETE ==="
-            Play-Sound 'success'
-            return
-        }
 
         $up = Join-Path $target 'src\userplugins'
         if (-not $isUpdate) {
@@ -1896,7 +2218,6 @@ $btnInstall.Add_Click({
         return
     }
 
-    $script:SoundEnabled = [bool]$chkSound.IsChecked
     $enabled = @()
     if ($chkQAC.IsChecked)         { $enabled += @{ Name='Quest-Auto-Complete'; Repo='https://github.com/BlockTol/Quest-Auto-Complete.git' } }
     if ($chkFakeDeafen.IsChecked)  { $enabled += @{ Name='Discord-Fake-Deafen';  Repo='https://github.com/BlockTol/Discord-Fake-Deafen.git' } }
@@ -1922,11 +2243,6 @@ $btnRepair.Add_Click({
     $target = $txtPath.Text.Trim()
     if ([string]::IsNullOrWhiteSpace($target) -or -not (Test-Path -LiteralPath $target) -or -not (Test-SafeTarget $target)) {
         [System.Windows.MessageBox]::Show("Target folder does not exist. Run a full install first.", "VencordSetup", 'OK', 'Warning') | Out-Null
-        return
-    }
-    if ($chkDryRun.IsChecked) {
-        Log "DRY-RUN: would pull Vencord, build, and inject."
-        Play-Sound 'success'
         return
     }
     $confirm = [System.Windows.MessageBox]::Show("Repair Vencord core? (git pull + build + inject)`n$target", "VencordSetup", 'YesNo', 'Question')
@@ -1979,13 +2295,8 @@ $btnUninstall.Add_Click({
         [System.Windows.MessageBox]::Show("Target folder does not exist.", "VencordSetup", 'OK', 'Warning') | Out-Null
         return
     }
-    if ($chkDryRun.IsChecked) {
-        Log "DRY-RUN: would remove Vencord injection and keep $target"
-        Play-Sound 'success'
-        return
-    }
     $confirm = [System.Windows.MessageBox]::Show(
-        "Remove Vencord injection and keep all setup data?`n`nPreserved: settings, quickCss, themes, IndexedDB, app.asar stub, _app.asar, backups, scripts, repo clone, dist, userplugins.`n$target",
+        "Remove Vencord injection and keep all setup data?`n`nPreserved: settings, quickCss, themes, IndexedDB, _app.asar, backups, scripts, repo clone, dist, userplugins.`n$target",
         "VencordSetup", 'YesNo', 'Warning')
     if ($confirm -ne 'Yes') { return }
     Play-Sound 'navigate'
@@ -1997,6 +2308,57 @@ $btnUninstall.Add_Click({
         Play-Sound 'success'
     } catch {
         Log "ERROR: $($_.Exception.Message)"; Play-Sound 'error'
+    } finally {
+        Set-Busy $false
+        Set-Progress 100
+    }
+})
+
+$btnFullRemove.Add_Click({
+    $target = $txtPath.Text.Trim()
+    $validTarget = Test-FullRemoveTarget $target
+    $vencordData = Join-Path $env:APPDATA 'Vencord'
+    $backupRoot = Join-Path $env:APPDATA 'VencordSetup\Backups'
+    $indexedPaths = @(Get-DiscordIndexedDbPaths)
+    $lines = @(
+        'Fully remove Vencord from this system?',
+        '',
+        'This uninjects Vencord, then permanently deletes:',
+        "  - local clone: $(if ($validTarget) { $target } else { 'not verified / unavailable' })",
+        "  - Vencord app data: $vencordData",
+        "  - VencordSetup backups: $backupRoot",
+        "  - Discord IndexedDB: $($indexedPaths.Count) location(s)"
+    )
+    if (-not $validTarget) { $lines += '  - WARNING: no verified clone folder; clone will not be deleted.' }
+    $confirm = [System.Windows.MessageBox]::Show(($lines -join "`n"), 'VencordSetup - FULL REMOVE', 'YesNo', 'Warning')
+    if ($confirm -ne 'Yes') { return }
+    $confirm2 = [System.Windows.MessageBox]::Show('Second confirmation: delete all listed Vencord data permanently? This cannot be undone.', 'VencordSetup - FULL REMOVE', 'YesNo', 'Error')
+    if ($confirm2 -ne 'Yes') { Play-Sound 'error'; return }
+    Play-Sound 'navigate'
+    Set-Busy $true
+    $deleted = 0
+    try {
+        Log '=== FULL REMOVE ==='
+        Invoke-VencordUninstallVerified $target $validTarget
+        if ($validTarget) {
+            $result = Remove-FullRemovePath $target 'local clone'
+            if ($result -gt 0) { $deleted++ }
+        }
+        $result = Remove-FullRemovePath $vencordData 'Vencord app data'
+        if ($result -gt 0) { $deleted++ }
+        $result = Remove-FullRemovePath $backupRoot 'VencordSetup backups'
+        if ($result -gt 0) { $deleted++ }
+        foreach ($db in $indexedPaths) {
+            $result = Remove-FullRemovePath $db 'Discord IndexedDB'
+            if ($result -gt 0) { $deleted++ }
+        }
+        Set-Status 'Full removal complete.'
+        Log "=== FULL REMOVE DONE === deleted $deleted location(s). restart Discord if it was running."
+        Play-Sound 'complete'
+    } catch {
+        $pb.IsIndeterminate = $false
+        Log "ERROR: $($_.Exception.Message)"; Play-Sound 'error'
+        [System.Windows.MessageBox]::Show("Full removal failed.`n$($_.Exception.Message)", 'VencordSetup', 'OK', 'Error') | Out-Null
     } finally {
         Set-Busy $false
         Set-Progress 100
@@ -2027,12 +2389,6 @@ $btnReinject.Add_Click({
     $target = $txtPath.Text.Trim()
     if ([string]::IsNullOrWhiteSpace($target) -or -not (Test-Path -LiteralPath $target) -or -not (Test-SafeTarget $target)) {
         [System.Windows.MessageBox]::Show("Target folder does not exist. Run a full install first.", "VencordSetup", 'OK', 'Warning') | Out-Null
-        return
-    }
-    if ($chkDryRun.IsChecked) {
-        $branch = Get-Branch
-        Log "DRY-RUN: would run pnpm build and inject into Discord ($branch)."
-        Play-Sound 'success'
         return
     }
     $confirm = [System.Windows.MessageBox]::Show("Re-inject plugins: pnpm build + inject?`n$target", "VencordSetup", 'YesNo', 'Question')
@@ -2083,8 +2439,6 @@ if ($settings) {
     if ($null -ne $settings.PluginCloner)    { $chkCloner.IsChecked = [bool]$settings.PluginCloner }
     if ($null -ne $settings.PluginDiscordTabs)   { $chkDiscordTabs.IsChecked = [bool]$settings.PluginDiscordTabs }
     if ($null -ne $settings.PluginBigFileUpload) { $chkBigFileUpload.IsChecked = [bool]$settings.PluginBigFileUpload }
-    if ($null -ne $settings.SoundEnabled)    { $chkSound.IsChecked = [bool]$settings.SoundEnabled; $script:SoundEnabled = [bool]$settings.SoundEnabled }
-    if ($null -ne $settings.DryRun)         { $chkDryRun.IsChecked = [bool]$settings.DryRun }
     if ($settings.Branch) {
         switch ($settings.Branch) {
             'stable' { $rbStable.IsChecked = $true }
@@ -2111,8 +2465,26 @@ $btnClearAll.Add_Click({
     Play-Sound 'click'
 })
 
-$chkSound.Add_Checked({ $script:SoundEnabled = $true; Play-Sound 'click' })
-$chkSound.Add_Unchecked({ Play-Sound 'click'; $script:SoundEnabled = $false })
+$btnSettings.Add_Click({
+    Play-Sound 'click'
+    try {
+        $btnSettings.ContextMenu.PlacementTarget = $btnSettings
+        $btnSettings.ContextMenu.IsOpen = $true
+    } catch { }
+})
+$miRecommendedPlugins.Add_Click({
+    $chkQAC.IsChecked = $true; $chkFakeDeafen.IsChecked = $true; $chkCloner.IsChecked = $true; $chkDiscordTabs.IsChecked = $true; $chkBigFileUpload.IsChecked = $true
+    Update-PluginCount
+    Save-Settings
+    Play-Sound 'success'
+})
+$miResetBranch.Add_Click({
+    $rbAuto.IsChecked = $true
+    Save-Settings
+    Invoke-DiscordDetection $false
+    Check-Updates
+    Play-Sound 'success'
+})
 
 $window.Add_Closing({
     try { Save-Settings } catch { }
