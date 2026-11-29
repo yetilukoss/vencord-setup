@@ -294,18 +294,24 @@ shown at the top.
 
 | name | repo | repo link | license |
 | --- | --- | --- | --- |
-| Vencord | Vendicated/Vencord | [github.com/Vendicated/Vencord](https://github.com/Vendicated/Vencord) | GPL-3.0-or-later; LICENSE text (c) FSF |
-| Quest-Auto-Complete | BlockTol/Quest-Auto-Complete | [github.com/BlockTol/Quest-Auto-Complete](https://github.com/BlockTol/Quest-Auto-Complete) | GPL-3.0-or-later in source headers; no LICENSE file |
-| Discord-Fake-Deafen | BlockTol/Discord-Fake-Deafen | [github.com/BlockTol/Discord-Fake-Deafen](https://github.com/BlockTol/Discord-Fake-Deafen) | no LICENSE file or SPDX header found |
-| Discord-Server-Cloner | BlockTol/Discord-Server-Cloner | [github.com/BlockTol/Discord-Server-Cloner](https://github.com/BlockTol/Discord-Server-Cloner) | no LICENSE file or SPDX header found |
-| DiscordTabs | BlockTol/DiscordTabs | [github.com/BlockTol/DiscordTabs](https://github.com/BlockTol/DiscordTabs) | GPL-3.0-or-later in source headers; no LICENSE file |
-| bigFileUpload (ScattrdBlade, creations, keircn) | ScattrdBlade/bigFileUpload | [github.com/ScattrdBlade/bigFileUpload](https://github.com/ScattrdBlade/bigFileUpload) | GPL-3.0-or-later in source headers; no LICENSE file; header credits Vendicated and contributors |
-| icons | Iconoir / Luca Burgio | [iconoir.com](https://iconoir.com) | MIT (c) 2021 Luca Burgio |
-| sounds | bencho.dev names | [bencho.dev/sounds](https://bencho.dev/sounds) | locally synthesized tones; no files shipped; name mapping UNVERIFIED |
-| fallback glyphs | Microsoft | [learn.microsoft.com](https://learn.microsoft.com/windows/apps/design/style/segoe-ui-icon-font) | Windows license |
+| Vencord | Vendicated/Vencord | [repo](https://github.com/Vendicated/Vencord) | GPL-3.0-or-later |
+| Quest-Auto-Complete | BlockTol/Quest-Auto-Complete | [repo](https://github.com/BlockTol/Quest-Auto-Complete) | GPL-3.0 (headers) |
+| Discord-Fake-Deafen | BlockTol/Discord-Fake-Deafen | [repo](https://github.com/BlockTol/Discord-Fake-Deafen) | no license found |
+| Discord-Server-Cloner | BlockTol/Discord-Server-Cloner | [repo](https://github.com/BlockTol/Discord-Server-Cloner) | no license found |
+| DiscordTabs | BlockTol/DiscordTabs | [repo](https://github.com/BlockTol/DiscordTabs) | GPL-3.0 (headers) |
+| bigFileUpload | ScattrdBlade/bigFileUpload | [repo](https://github.com/ScattrdBlade/bigFileUpload) | GPL-3.0 (headers) |
+| icons | Iconoir / Luca Burgio | [repo](https://iconoir.com) | MIT (c) Luca Burgio |
+| sounds | bencho.dev names | [repo](https://bencho.dev/sounds) | synthesized tones |
+| fallback glyphs | Microsoft | [repo](https://learn.microsoft.com/windows/apps/design/style/segoe-ui-icon-font) | Windows license |
 
-setup code: MIT, copyright (c) 2026 yetilukoss. Node.js, Git and pnpm keep
-their own licenses.
+license notes: Vencord ships the GPL-3.0 LICENSE text (c) FSF. Quest-Auto-Complete,
+DiscordTabs and bigFileUpload declare GPL-3.0-or-later in source headers but ship no
+LICENSE file; the bigFileUpload header credits Vendicated and contributors.
+Discord-Fake-Deafen and Discord-Server-Cloner have no LICENSE file or SPDX header.
+bigFileUpload is credited to ScattrdBlade, creations and keircn in the GUI plugin card.
+sound names map to bencho.dev but the mapping is unverified and no sound files ship.
+fallback glyphs use Windows-built-in Segoe Fluent Icons. setup code is MIT,
+copyright (c) 2026 yetilukoss. Node.js, Git and pnpm keep their own licenses.
 
 ---
 
