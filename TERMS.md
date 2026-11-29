@@ -299,7 +299,7 @@ shown at the top.
 | Discord-Fake-Deafen | BlockTol/Discord-Fake-Deafen | [github.com/BlockTol/Discord-Fake-Deafen](https://github.com/BlockTol/Discord-Fake-Deafen) | no LICENSE file or SPDX header found |
 | Discord-Server-Cloner | BlockTol/Discord-Server-Cloner | [github.com/BlockTol/Discord-Server-Cloner](https://github.com/BlockTol/Discord-Server-Cloner) | no LICENSE file or SPDX header found |
 | DiscordTabs | BlockTol/DiscordTabs | [github.com/BlockTol/DiscordTabs](https://github.com/BlockTol/DiscordTabs) | GPL-3.0-or-later in source headers; no LICENSE file |
-| bigFileUpload | ScattrdBlade/bigFileUpload | [github.com/ScattrdBlade/bigFileUpload](https://github.com/ScattrdBlade/bigFileUpload) | GPL-3.0-or-later in source headers; no LICENSE file; header credits Vendicated and contributors |
+| bigFileUpload (ScattrdBlade, creations, keircn) | ScattrdBlade/bigFileUpload | [github.com/ScattrdBlade/bigFileUpload](https://github.com/ScattrdBlade/bigFileUpload) | GPL-3.0-or-later in source headers; no LICENSE file; header credits Vendicated and contributors |
 | icons | Iconoir / Luca Burgio | [iconoir.com](https://iconoir.com) | MIT (c) 2021 Luca Burgio |
 | sounds | bencho.dev names | [bencho.dev/sounds](https://bencho.dev/sounds) | locally synthesized tones; no files shipped; name mapping UNVERIFIED |
 | fallback glyphs | Microsoft | [learn.microsoft.com](https://learn.microsoft.com/windows/apps/design/style/segoe-ui-icon-font) | Windows license |
@@ -326,7 +326,7 @@ credits:
 - Discord-Fake-Deafen - BlockTol/Discord-Fake-Deafen - [github.com/BlockTol/Discord-Fake-Deafen](https://github.com/BlockTol/Discord-Fake-Deafen)
 - Discord-Server-Cloner - BlockTol/Discord-Server-Cloner - [github.com/BlockTol/Discord-Server-Cloner](https://github.com/BlockTol/Discord-Server-Cloner)
 - DiscordTabs - BlockTol/DiscordTabs - [github.com/BlockTol/DiscordTabs](https://github.com/BlockTol/DiscordTabs)
-- bigFileUpload - ScattrdBlade/bigFileUpload - [github.com/ScattrdBlade/bigFileUpload](https://github.com/ScattrdBlade/bigFileUpload)
+- bigFileUpload (ScattrdBlade, creations, keircn) - ScattrdBlade/bigFileUpload - [github.com/ScattrdBlade/bigFileUpload](https://github.com/ScattrdBlade/bigFileUpload)
 - icons - Iconoir / Luca Burgio - [iconoir.com](https://iconoir.com)
 - sounds - bencho.dev names - [bencho.dev/sounds](https://bencho.dev/sounds)
 - fallback glyphs - Microsoft - [learn.microsoft.com](https://learn.microsoft.com/windows/apps/design/style/segoe-ui-icon-font)
