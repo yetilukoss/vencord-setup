@@ -1307,12 +1307,14 @@ function Add-TermsTableBlock {
             $pad = $widths[$c] - (Get-TermsCellWidth $cell)
             if ($pad -gt 0) { Add-TermsRun (' ' * $pad) @{ Mono = $true } }
         }
-        Add-TermsBreak
         if ($r -eq 0) {
+            Add-TermsBreak
             $separator = @()
             for ($c = 0; $c -lt $colCount; $c++) { $separator += ('-' * $widths[$c]) }
             Add-TermsRun ($separator -join '-+-') @{ Mono = $true; Color = '#45475a' }
             if ($rows.Count -gt 1) { Add-TermsBreak }
+        } elseif ($r -lt $rows.Count - 1) {
+            Add-TermsBreak
         }
     }
 }
