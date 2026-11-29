@@ -2,7 +2,7 @@ made by: yetilukoss (!YETI)
 
 # terms, privacy, cookie policy & setup-only disclaimer
 
-last updated: 2026-11-25
+last updated: 2026-11-29
 
 this document is a template, not legal advice. have a qualified attorney review
 it for your jurisdiction. no set of terms guarantees immunity from lawsuits.
@@ -292,17 +292,17 @@ shown at the top.
 
 ## 22. credits & third-party assets
 
-| project | author | source | license |
+| name | repo | repo link | license |
 | --- | --- | --- | --- |
-| Vencord | Vendicated (package author) | [repo](https://github.com/Vendicated/Vencord) | GPL-3.0-or-later; LICENSE text (c) FSF |
-| Quest-Auto-Complete | BlockTol | [repo](https://github.com/BlockTol/Quest-Auto-Complete) | GPL-3.0-or-later in source headers; no LICENSE file |
-| Discord-Fake-Deafen | BlockTol | [repo](https://github.com/BlockTol/Discord-Fake-Deafen) | no LICENSE file or SPDX header found |
-| Discord-Server-Cloner | BlockTol | [repo](https://github.com/BlockTol/Discord-Server-Cloner) | no LICENSE file or SPDX header found |
-| DiscordTabs | BlockTol | [repo](https://github.com/BlockTol/DiscordTabs) | GPL-3.0-or-later in source headers; no LICENSE file |
-| bigFileUpload | ScattrdBlade, creations, keircn | [repo](https://github.com/ScattrdBlade/bigFileUpload) | GPL-3.0-or-later in source headers; no LICENSE file; header credits Vendicated and contributors |
-| icons | Iconoir / Luca Burgio | [site](https://iconoir.com) | MIT (c) 2021 Luca Burgio |
-| sounds | bencho.dev names | [site](https://bencho.dev/sounds) | locally synthesized tones; no files shipped; name mapping UNVERIFIED |
-| fallback glyphs | Microsoft | Segoe Fluent Icons, Windows built-in | Windows license |
+| Vencord | Vendicated/Vencord | [github.com/Vendicated/Vencord](https://github.com/Vendicated/Vencord) | GPL-3.0-or-later; LICENSE text (c) FSF |
+| Quest-Auto-Complete | BlockTol/Quest-Auto-Complete | [github.com/BlockTol/Quest-Auto-Complete](https://github.com/BlockTol/Quest-Auto-Complete) | GPL-3.0-or-later in source headers; no LICENSE file |
+| Discord-Fake-Deafen | BlockTol/Discord-Fake-Deafen | [github.com/BlockTol/Discord-Fake-Deafen](https://github.com/BlockTol/Discord-Fake-Deafen) | no LICENSE file or SPDX header found |
+| Discord-Server-Cloner | BlockTol/Discord-Server-Cloner | [github.com/BlockTol/Discord-Server-Cloner](https://github.com/BlockTol/Discord-Server-Cloner) | no LICENSE file or SPDX header found |
+| DiscordTabs | BlockTol/DiscordTabs | [github.com/BlockTol/DiscordTabs](https://github.com/BlockTol/DiscordTabs) | GPL-3.0-or-later in source headers; no LICENSE file |
+| bigFileUpload | ScattrdBlade/bigFileUpload | [github.com/ScattrdBlade/bigFileUpload](https://github.com/ScattrdBlade/bigFileUpload) | GPL-3.0-or-later in source headers; no LICENSE file; header credits Vendicated and contributors |
+| icons | Iconoir / Luca Burgio | [iconoir.com](https://iconoir.com) | MIT (c) 2021 Luca Burgio |
+| sounds | bencho.dev names | [bencho.dev/sounds](https://bencho.dev/sounds) | locally synthesized tones; no files shipped; name mapping UNVERIFIED |
+| fallback glyphs | Microsoft | [learn.microsoft.com](https://learn.microsoft.com/windows/apps/design/style/segoe-ui-icon-font) | Windows license |
 
 setup code: MIT, copyright (c) 2026 yetilukoss. Node.js, Git and pnpm keep
 their own licenses.
@@ -320,6 +320,14 @@ Terms of Service violation and should not be presented as one.
 
 ---
 
-credits: Vendicated (Vencord), BlockTol (four plugins), ScattrdBlade, creations
-and keircn (bigFileUpload), Iconoir / Luca Burgio, bencho.dev names, Microsoft.
+credits:
+- Vencord - Vendicated/Vencord - [github.com/Vendicated/Vencord](https://github.com/Vendicated/Vencord)
+- Quest-Auto-Complete - BlockTol/Quest-Auto-Complete - [github.com/BlockTol/Quest-Auto-Complete](https://github.com/BlockTol/Quest-Auto-Complete)
+- Discord-Fake-Deafen - BlockTol/Discord-Fake-Deafen - [github.com/BlockTol/Discord-Fake-Deafen](https://github.com/BlockTol/Discord-Fake-Deafen)
+- Discord-Server-Cloner - BlockTol/Discord-Server-Cloner - [github.com/BlockTol/Discord-Server-Cloner](https://github.com/BlockTol/Discord-Server-Cloner)
+- DiscordTabs - BlockTol/DiscordTabs - [github.com/BlockTol/DiscordTabs](https://github.com/BlockTol/DiscordTabs)
+- bigFileUpload - ScattrdBlade/bigFileUpload - [github.com/ScattrdBlade/bigFileUpload](https://github.com/ScattrdBlade/bigFileUpload)
+- icons - Iconoir / Luca Burgio - [iconoir.com](https://iconoir.com)
+- sounds - bencho.dev names - [bencho.dev/sounds](https://bencho.dev/sounds)
+- fallback glyphs - Microsoft - [learn.microsoft.com](https://learn.microsoft.com/windows/apps/design/style/segoe-ui-icon-font)
 full license status is in section 22. Discord is a trademark of Discord Inc.

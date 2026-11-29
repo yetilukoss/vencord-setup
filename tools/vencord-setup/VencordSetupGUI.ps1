@@ -857,7 +857,7 @@ $miResetBranch = $window.FindName('MiResetBranch')
 $termsFull = @'
 # terms, privacy, cookie policy & setup-only disclaimer
 
-last updated: 2026-11-25
+last updated: 2026-11-29
 
 this document is a template, not legal advice. have a qualified attorney review
 it for your jurisdiction. no set of terms guarantees immunity from lawsuits.
@@ -1147,17 +1147,17 @@ shown at the top.
 
 ## 22. credits & third-party assets
 
-| project | author | source | license |
+| name | repo | repo link | license |
 | --- | --- | --- | --- |
-| Vencord | Vendicated (package author) | [repo](https://github.com/Vendicated/Vencord) | GPL-3.0-or-later; LICENSE text (c) FSF |
-| Quest-Auto-Complete | BlockTol | [repo](https://github.com/BlockTol/Quest-Auto-Complete) | GPL-3.0-or-later in source headers; no LICENSE file |
-| Discord-Fake-Deafen | BlockTol | [repo](https://github.com/BlockTol/Discord-Fake-Deafen) | no LICENSE file or SPDX header found |
-| Discord-Server-Cloner | BlockTol | [repo](https://github.com/BlockTol/Discord-Server-Cloner) | no LICENSE file or SPDX header found |
-| DiscordTabs | BlockTol | [repo](https://github.com/BlockTol/DiscordTabs) | GPL-3.0-or-later in source headers; no LICENSE file |
-| bigFileUpload | ScattrdBlade, creations, keircn | [repo](https://github.com/ScattrdBlade/bigFileUpload) | GPL-3.0-or-later in source headers; no LICENSE file; header credits Vendicated and contributors |
-| icons | Iconoir / Luca Burgio | [site](https://iconoir.com) | MIT (c) 2021 Luca Burgio |
-| sounds | bencho.dev names | [site](https://bencho.dev/sounds) | locally synthesized tones; no files shipped; name mapping UNVERIFIED |
-| fallback glyphs | Microsoft | Segoe Fluent Icons, Windows built-in | Windows license |
+| Vencord | Vendicated/Vencord | [github.com/Vendicated/Vencord](https://github.com/Vendicated/Vencord) | GPL-3.0-or-later; LICENSE text (c) FSF |
+| Quest-Auto-Complete | BlockTol/Quest-Auto-Complete | [github.com/BlockTol/Quest-Auto-Complete](https://github.com/BlockTol/Quest-Auto-Complete) | GPL-3.0-or-later in source headers; no LICENSE file |
+| Discord-Fake-Deafen | BlockTol/Discord-Fake-Deafen | [github.com/BlockTol/Discord-Fake-Deafen](https://github.com/BlockTol/Discord-Fake-Deafen) | no LICENSE file or SPDX header found |
+| Discord-Server-Cloner | BlockTol/Discord-Server-Cloner | [github.com/BlockTol/Discord-Server-Cloner](https://github.com/BlockTol/Discord-Server-Cloner) | no LICENSE file or SPDX header found |
+| DiscordTabs | BlockTol/DiscordTabs | [github.com/BlockTol/DiscordTabs](https://github.com/BlockTol/DiscordTabs) | GPL-3.0-or-later in source headers; no LICENSE file |
+| bigFileUpload | ScattrdBlade/bigFileUpload | [github.com/ScattrdBlade/bigFileUpload](https://github.com/ScattrdBlade/bigFileUpload) | GPL-3.0-or-later in source headers; no LICENSE file; header credits Vendicated and contributors |
+| icons | Iconoir / Luca Burgio | [iconoir.com](https://iconoir.com) | MIT (c) 2021 Luca Burgio |
+| sounds | bencho.dev names | [bencho.dev/sounds](https://bencho.dev/sounds) | locally synthesized tones; no files shipped; name mapping UNVERIFIED |
+| fallback glyphs | Microsoft | [learn.microsoft.com](https://learn.microsoft.com/windows/apps/design/style/segoe-ui-icon-font) | Windows license |
 
 setup code: MIT, copyright (c) 2026 yetilukoss. Node.js, Git and pnpm keep
 their own licenses.
@@ -1175,8 +1175,16 @@ Terms of Service violation and should not be presented as one.
 
 ---
 
-credits: Vendicated (Vencord), BlockTol (four plugins), ScattrdBlade, creations
-and keircn (bigFileUpload), Iconoir / Luca Burgio, bencho.dev names, Microsoft.
+credits:
+- Vencord - Vendicated/Vencord - [github.com/Vendicated/Vencord](https://github.com/Vendicated/Vencord)
+- Quest-Auto-Complete - BlockTol/Quest-Auto-Complete - [github.com/BlockTol/Quest-Auto-Complete](https://github.com/BlockTol/Quest-Auto-Complete)
+- Discord-Fake-Deafen - BlockTol/Discord-Fake-Deafen - [github.com/BlockTol/Discord-Fake-Deafen](https://github.com/BlockTol/Discord-Fake-Deafen)
+- Discord-Server-Cloner - BlockTol/Discord-Server-Cloner - [github.com/BlockTol/Discord-Server-Cloner](https://github.com/BlockTol/Discord-Server-Cloner)
+- DiscordTabs - BlockTol/DiscordTabs - [github.com/BlockTol/DiscordTabs](https://github.com/BlockTol/DiscordTabs)
+- bigFileUpload - ScattrdBlade/bigFileUpload - [github.com/ScattrdBlade/bigFileUpload](https://github.com/ScattrdBlade/bigFileUpload)
+- icons - Iconoir / Luca Burgio - [iconoir.com](https://iconoir.com)
+- sounds - bencho.dev names - [bencho.dev/sounds](https://bencho.dev/sounds)
+- fallback glyphs - Microsoft - [learn.microsoft.com](https://learn.microsoft.com/windows/apps/design/style/segoe-ui-icon-font)
 full license status is in section 22. Discord is a trademark of Discord Inc.
 '@
 
@@ -1219,6 +1227,7 @@ function Add-TermsHyperlink {
     $child = New-Object System.Windows.Documents.Run
     $child.Text = $Label
     $child.Foreground = Get-WpfBrush '#89b4fa'
+    if ($Style.ContainsKey('Mono') -and $Style.Mono) { $child.FontFamily = New-Object System.Windows.Media.FontFamily 'Consolas' }
     if ($Style.ContainsKey('Bold') -and $Style.Bold) { $child.FontWeight = [System.Windows.FontWeights]::Bold }
     if ($Style.ContainsKey('Italic') -and $Style.Italic) { $child.FontStyle = [System.Windows.FontStyles]::Italic }
     [void]$link.Inlines.Add($child)
@@ -1259,46 +1268,90 @@ function Add-TermsInlineMarkup {
     if ($pos -lt $Text.Length) { Add-TermsRun $Text.Substring($pos) $Style }
 }
 
+function Get-TermsCellWidth {
+    param([string]$Text)
+    $plain = [regex]::Replace($Text, '\[(?<label>[^\]]+)\]\([^)]+\)', '${label}')
+    $plain = $plain.Replace('**', '').Replace('*', '').Replace('`', '').Replace('_', '')
+    return $plain.Length
+}
+
+function Add-TermsTableBlock {
+    param([string[]]$TableLines)
+    $rows = @()
+    foreach ($line in $TableLines) {
+        if ($line -match '^\s*\|.*\|\s*$') {
+            $cells = @($line.Trim().Trim('|').Split('|') | ForEach-Object { $_.Trim() })
+            $isSeparator = @($cells | Where-Object { $_ -notmatch '^:?-{3,}:?$' }).Count -eq 0
+            if (-not $isSeparator) { $rows += ,$cells }
+        }
+    }
+    if ($rows.Count -eq 0) { return }
+    $colCount = 0
+    foreach ($row in $rows) { if ($row.Count -gt $colCount) { $colCount = $row.Count } }
+    $widths = @()
+    for ($c = 0; $c -lt $colCount; $c++) { $widths += 0 }
+    foreach ($row in $rows) {
+        for ($c = 0; $c -lt $row.Count; $c++) {
+            $len = Get-TermsCellWidth $row[$c]
+            if ($len -gt $widths[$c]) { $widths[$c] = $len }
+        }
+    }
+    for ($r = 0; $r -lt $rows.Count; $r++) {
+        $row = $rows[$r]
+        for ($c = 0; $c -lt $colCount; $c++) {
+            if ($c -gt 0) { Add-TermsRun ' | ' @{ Mono = $true; Color = '#45475a' } }
+            $cell = if ($c -lt $row.Count) { $row[$c] } else { '' }
+            $style = @{ Mono = $true }
+            if ($r -eq 0) { $style['Bold'] = $true; $style['Color'] = '#89b4fa' }
+            Add-TermsInlineMarkup $cell $style
+            $pad = $widths[$c] - (Get-TermsCellWidth $cell)
+            if ($pad -gt 0) { Add-TermsRun (' ' * $pad) @{ Mono = $true } }
+        }
+        Add-TermsBreak
+        if ($r -eq 0) {
+            $separator = @()
+            for ($c = 0; $c -lt $colCount; $c++) { $separator += ('-' * $widths[$c]) }
+            Add-TermsRun ($separator -join '-+-') @{ Mono = $true; Color = '#45475a' }
+            if ($rows.Count -gt 1) { Add-TermsBreak }
+        }
+    }
+}
+
 function Set-TermsDocument {
     param([string]$Markdown)
     $termsText.Inlines.Clear()
     $normalized = [regex]::Replace($Markdown, '\*\*(?<t>[^*\r\n]+)\r?\n(?<u>[^*\r\n]+)\*\*', '**${t} ${u}**')
     $lines = $normalized -split "`r?`n"
-    $tableHeader = $true
-    for ($i = 0; $i -lt $lines.Count; $i++) {
+    $i = 0
+    while ($i -lt $lines.Count) {
         $line = $lines[$i]
-        if ($line -match '^\s*(#{1,6})\s+(.*)$') {
+        if ($line -match '^\s*\|.*\|\s*$') {
+            $block = @()
+            while ($i -lt $lines.Count -and $lines[$i] -match '^\s*\|.*\|\s*$') {
+                $block += $lines[$i]
+                $i++
+            }
+            Add-TermsTableBlock $block
+        } elseif ($line -match '^\s*(#{1,6})\s+(.*)$') {
             $size = if ($Matches[1].Length -eq 1) { 16 } else { 14 }
             Add-TermsRun $Matches[2] @{ Bold = $true; Size = $size; Color = '#89b4fa' }
-            $tableHeader = $true
+            $i++
         } elseif ($line -match '^\s*---\s*$') {
             Add-TermsRun '----------------------------------------' @{ Color = '#45475a' }
-            $tableHeader = $true
+            $i++
         } elseif ($line -match '^\s*[-*+]\s+(.*)$') {
-            Add-TermsRun '•  ' @{ Color = '#89b4fa' }
+            Add-TermsRun '-  ' @{ Mono = $true; Color = '#89b4fa' }
             Add-TermsInlineMarkup $Matches[1]
-            $tableHeader = $true
+            $i++
         } elseif ($line -match '^\s*(\d+\.)\s+(.*)$') {
             Add-TermsRun $Matches[1] @{ Color = '#89b4fa' }
             Add-TermsInlineMarkup $Matches[2]
-            $tableHeader = $true
-        } elseif ($line -match '^\s*\|.*\|\s*$') {
-            $cells = @($line.Trim().Trim('|').Split('|') | ForEach-Object { $_.Trim() })
-            $separator = @($cells | Where-Object { $_ -notmatch '^:?-{3,}:?$' }).Count -eq 0
-            if (-not $separator) {
-                for ($c = 0; $c -lt $cells.Count; $c++) {
-                    if ($c -gt 0) { Add-TermsRun '  ' @{ Mono = $true } }
-                    $cellStyle = @{}
-                    if ($tableHeader) { $cellStyle['Bold'] = $true }
-                    Add-TermsInlineMarkup $cells[$c] $cellStyle
-                }
-                $tableHeader = $false
-            }
+            $i++
         } else {
             Add-TermsInlineMarkup $line
-            $tableHeader = $true
+            $i++
         }
-        if ($i -lt $lines.Count - 1) { Add-TermsBreak }
+        if ($i -lt $lines.Count) { Add-TermsBreak }
     }
 }
 
